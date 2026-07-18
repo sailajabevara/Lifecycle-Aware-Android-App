@@ -1,0 +1,5 @@
+# Copy this file to local.properties and set your local SDK paths.
+sdk.dir=/path/to/Android/sdk
+flutter.sdk=/path/to/flutter
+flutter.versionName=1.0.0
+flutter.versionCode=1
