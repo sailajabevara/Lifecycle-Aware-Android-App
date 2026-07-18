@@ -134,30 +134,4 @@ state (restored via `StateRecoveryManager.restoreFromSnapshot()`).
 - **Config changes**: rotate the emulator (`Ctrl+F11` / `Ctrl+F12` on
   most emulators) and check `app_data/config_changes.json`.
 
-## Environment variables
 
-See [`.env.example`](.env.example). This project has no required
-environment variables for its core functionality; the file is included
-per the submission requirements as a template for future configuration.
-
-## Permissions
-
-Declared in `android/app/src/main/AndroidManifest.xml`:
-`FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC`, `POST_NOTIFICATIONS`,
-`SCHEDULE_EXACT_ALARM`, `USE_EXACT_ALARM`, `RECEIVE_BOOT_COMPLETED`,
-`INTERNET`, `ACCESS_NETWORK_STATE`, `WAKE_LOCK`. On Android 13+, request
-`POST_NOTIFICATIONS` at runtime before starting the foreground service.
-
-## Architecture notes
-
-- State management uses `provider` (`ChangeNotifier`) for the lifecycle
-  dashboard's reactive UI, kept deliberately lightweight so lifecycle and
-  background-isolate code (which cannot easily share widget-tree state)
-  stays decoupled via the SQLite/file-based persistence layer instead.
-- All JSON log files share a single read-modify-write helper
-  (`FileLogger`) to keep the append logic and schema consistent across
-  `worker_executions.json`, `config_changes.json`, and
-  `scheduled_alarms.json`.
-- Native Android integration (foreground service, exact alarms) is
-  isolated behind two `MethodChannel`s so the Dart codebase stays
-  portable and the platform-specific code is easy to audit in one place.
